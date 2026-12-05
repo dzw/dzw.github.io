@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kwill — 经典街机游戏与实用工具工作室</title>
+  <meta name="description" content="kwill 独立开发者作品集：山海·神怪诀、賓果小瑪莉麻仔台、Tile Blast、Sensible Sudoku、Magnet Torrent Subtitle Hunter。" />
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131a2a;
+      --bg-card: #182136;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --tool-accent: #a78bfa;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 导航栏 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .btn-outline {
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #0b0f19;
+    }
+
+    /* 首屏 Hero */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      height: 260px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 2.25rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.8rem;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.45);
+    }
+
+    /* 作品列表区 */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .section-header span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    /* 真实图标容器与图片样式 */
+    .app-icon-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      position: relative;
+    }
+
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 图片加载异常时的渐变兜底背景 */
+    .fallback-shanhai { background: linear-gradient(135deg, #7c2d12, #ea580c); }
+    .fallback-bingo   { background: linear-gradient(135deg, #b91c1c, #f59e0b); }
+    .fallback-tile    { background: linear-gradient(135deg, #1d4ed8, #06b6d4); }
+    .fallback-sudoku  { background: linear-gradient(135deg, #047857, #10b981); }
+    .fallback-tool    { background: linear-gradient(135deg, #4338ca, #818cf8); }
+
+    .app-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .app-tag.tag-tool {
+      color: var(--tool-accent);
+      background: rgba(167, 139, 250, 0.12);
+    }
+
+    .app-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: #ffffff;
+    }
+
+    .app-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .play-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .play-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 页脚 */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">kwill</a>
+      <nav class="nav-links">
+        <a href="#apps">全部作品</a>
+        <a href="#about">关于工作室</a>
+        <a href="https://play.google.com/store/apps/dev?id=6724269245249826048" target="_blank" rel="noopener" class="btn-outline">
+          Google Play 主页
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 首屏介绍 -->
+  <section class="hero">
+    <div class="badge">Google Play 独立开发者</div>
+    <h1>经典街机游戏与高效实用工具</h1>
+    <p>
+      欢迎来到 <strong>kwill</strong> 数字工作室。我们专注于打造轻松耐玩的移动端休闲街机游戏，以及提升日常观影与搜索效率的实用工具。
+    </p>
+    <a href="https://play.google.com/store/apps/dev?id=6724269245249826048" target="_blank" rel="noopener" class="btn-primary">
+      前往 Google Play 探索全部应用 →
+    </a>
+  </section>
+
+  <!-- 作品展示矩阵 -->
+  <section id="apps" class="section">
+    <div class="section-header">
+      <h2>精选游戏与工具</h2>
+      <span>Android 平台现已上线（共 5 款）</span>
+    </div>
+
+    <div class="apps-grid">
+      <!-- 1. 山海·神怪诀 -->
+      <article class="app-card">
+        <div>
+          <div class="app-icon-wrap fallback-shanhai">
+            <img
+              src="https://play-lh.googleusercontent.com/pcsb/AEecphbR8-oEbz2esoo1GFFKjzz9hGq-TqOVpUCfFpWuZ9wfpwqxWydgy8D7lbtZaOP6ndRu_3C9wuV00Yqxl3r6dFaesJvNXGM=s256-rw"
+              srcset="https://play-lh.googleusercontent.com/pcsb/AEecphbR8-oEbz2esoo1GFFKjzz9hGq-TqOVpUCfFpWuZ9wfpwqxWydgy8D7lbtZaOP6ndRu_3C9wuV00Yqxl3r6dFaesJvNXGM=s512-rw 2x"
+              alt="山海·神怪诀图标"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.parentElement.textContent='🐉';"
+            />
+          </div>
+          <span class="app-tag">游戏 · 东方神怪对决</span>
+          <h3>山海·神怪诀</h3>
+          <p>
+            取材自东方奇幻异兽传说的对决新作（Shanhai: Monster Duel）。收集并驾驭上古神怪，体验充满神秘色彩的策略交锋。
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">免费下载</span>
+          <a href="https://play.google.com/store/apps/details?id=com.shanhaishenguai" target="_blank" rel="noopener" class="play-link">
+            Google Play 获取 →
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. 賓果小瑪莉麻仔台 -->
+      <article class="app-card">
+        <div>
+          <div class="app-icon-wrap fallback-bingo">
+            <img
+              src="https://play-lh.googleusercontent.com/PfRdc7P4i2m7WzN5LzGrD2Xs6uJ5gVzDOJp5AyOhcwj6kftqDzjS7v5AYJ6ANG5MWrQ4VaO2TLFUSA1vaZgacQ=s256-rw"
+              srcset="https://play-lh.googleusercontent.com/PfRdc7P4i2m7WzN5LzGrD2Xs6uJ5gVzDOJp5AyOhcwj6kftqDzjS7v5AYJ6ANG5MWrQ4VaO2TLFUSA1vaZgacQ=s512-rw 2x"
+              alt="賓果小瑪莉麻仔台图标"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.parentElement.textContent='🎰';"
+            />
+          </div>
+          <span class="app-tag">游戏 · 经典街机水果机</span>
+          <h3>賓果小瑪莉麻仔台</h3>
+          <p>
+            经典水果老虎机的全新演绎！融合街机怀旧情怀与现代玩法深度，搭配震撼动画与真人语音，每一转都是大片级视听体验。
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">免费下载</span>
+          <a href="https://play.google.com/store/apps/details?id=com.bingomali" target="_blank" rel="noopener" class="play-link">
+            Google Play 获取 →
+          </a>
+        </div>
+      </article>
+
+      <!-- 3. Tile Blast: Block Elimator -->
+      <article class="app-card">
+        <div>
+          <div class="app-icon-wrap fallback-tile">
+            <img
+              src="https://play-lh.googleusercontent.com/-tjyvXD3OpP8kqT6R5L6sW6wYiu2_zZCm2ciRNKAoR2cvKkczmsxDJApZ8iiBH9N_BcKfa73020Dk6eoiSrBTw=s256-rw"
+              srcset="https://play-lh.googleusercontent.com/-tjyvXD3OpP8kqT6R5L6sW6wYiu2_zZCm2ciRNKAoR2cvKkczmsxDJApZ8iiBH9N_BcKfa73020Dk6eoiSrBTw=s512-rw 2x"
+              alt="Tile Blast: Block Elimator 图标"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.parentElement.textContent='🟦';"
+            />
+          </div>
+          <span class="app-tag">游戏 · 8×8 方块消除</span>
+          <h3>Tile Blast: Block Elimator</h3>
+          <p>
+            色彩缤纷的 8×8 棋盘方块益智游戏。操作直观却极具策略性，拖放不同形状的方块完成整行或整列消除，挑战最高连击得分！
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">免费下载</span>
+          <a href="https://play.google.com/store/apps/details?id=com.tileblast.block" target="_blank" rel="noopener" class="play-link">
+            Google Play 获取 →
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. Sensible Sudoku Classic Puzzle -->
+      <article class="app-card">
+        <div>
+          <div class="app-icon-wrap fallback-sudoku">
+            <img
+              src="https://play-lh.googleusercontent.com/j3s4WxQ42uy3D06MxD2BSbQEgbEDHbKO8glQrWHONrExUXdSp8_Ssif89c9SUCN_hmeKUmNb1J0W7sCFVfUvskg=s256-rw"
+              srcset="https://play-lh.googleusercontent.com/j3s4WxQ42uy3D06MxD2BSbQEgbEDHbKO8glQrWHONrExUXdSp8_Ssif89c9SUCN_hmeKUmNb1J0W7sCFVfUvskg=s512-rw 2x"
+              alt="Sensible Sudoku Classic Puzzle 图标"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.parentElement.textContent='🔢';"
+            />
+          </div>
+          <span class="app-tag">游戏 · 经典逻辑数独</span>
+          <h3>Sensible Sudoku Classic Puzzle</h3>
+          <p>
+            回归纯粹的经典数独解谜体验。清爽无干扰的界面设计与流畅交互，适合利用碎片时间锻炼逻辑思维与专注力。
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">全年龄向</span>
+          <a href="https://play.google.com/store/apps/details?id=com.sensudoku3" target="_blank" rel="noopener" class="play-link">
+            Google Play 获取 →
+          </a>
+        </div>
+      </article>
+
+      <!-- 5. Magnet Torrent Subtitle Hunter -->
+      <article class="app-card">
+        <div>
+          <div class="app-icon-wrap fallback-tool">
+            <img
+              src="https://play-lh.googleusercontent.com/HnEnvA76rlA1XkP-uUkgu56XLlPANyp7pePx1QqBYWyRRniQAQnqoo_GOp4m8ONNJbpRPCb-1WCYzB3u7lISow=s256-rw"
+              srcset="https://play-lh.googleusercontent.com/HnEnvA76rlA1XkP-uUkgu56XLlPANyp7pePx1QqBYWyRRniQAQnqoo_GOp4m8ONNJbpRPCb-1WCYzB3u7lISow=s512-rw 2x"
+              alt="Magnet Torrent Subtitle Hunter 图标"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.parentElement.textContent='🔍';"
+            />
+          </div>
+          <span class="app-tag tag-tool">实用工具 · 资源与字幕检索</span>
+          <h3>Magnet Torrent Subtitle Hunter</h3>
+          <p>
+            轻量高效的资源与影视字幕检索工具。界面简洁直观，帮助你快速定位匹配的多语言字幕与资源信息，省去繁琐查找步骤。
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Android 工具</span>
+          <a href="https://play.google.com/store/apps/details?id=com.kwill.subtitlehunter" target="_blank" rel="noopener" class="play-link">
+            Google Play 获取 →
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 页脚与隐私政策链接 -->
+  <footer id="about">
+    <div class="footer-links">
+      <a href="https://play.google.com/store/apps/dev?id=6724269245249826048" target="_blank" rel="noopener">Google Play 开发者商店</a>
+      <a href="https://dzw.github.io/privacy-policy/index_tile.html" target="_blank" rel="noopener">Tile Blast 隐私政策</a>
+      <a href="https://dzw.github.io/privacy-policy/index.html" target="_blank" rel="noopener">Sensible Sudoku 隐私政策</a>
+    </div>
+    <p>© 2026 kwill. All Rights Reserved. Classic arcade games, casual mobile entertainment &amp; utilities.</p>
+  </footer>
+
+</body>
+</html>
